@@ -1,0 +1,31 @@
+const int analogPin = A0;
+const int ledPins[5] = {2, 3, 4, 5, 6};
+
+const float R1 = 10000.0; 
+const float R2 = 6800.0;  
+
+void setup() {
+  Serial.begin(9600);
+  for (int i = 0; i < 5; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  int rawADC = analogRead(analogPin);
+  float voltageAtPin = (rawADC * 5.0) / 1023.0;
+  float actualBatteryVoltage = voltageAtPin * ((R1 + R2) / R2);  
+
+  Serial.print("Battery Voltage: ");
+  Serial.println(actualBatteryVoltage);
+
+  for (int i = 0; i < 5; i++) digitalWrite(ledPins[i], LOW);
+
+  if (actualBatteryVoltage >= 6.3) digitalWrite(ledPins[0], HIGH);  
+  if (actualBatteryVoltage >= 6.75) digitalWrite(ledPins[1], HIGH); 
+  if (actualBatteryVoltage >= 7.5) digitalWrite(ledPins[2], HIGH);
+  if (actualBatteryVoltage >= 8.25) digitalWrite(ledPins[3], HIGH); 
+  if (actualBatteryVoltage >= 9.0) digitalWrite(ledPins[4], HIGH); 
+
+  delay(500); 
+}
